@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriChain — Platform Rantai Pasok Pertanian Cerdas</title>
+  <meta name="description" content="AgriChain menghubungkan petani, koperasi, dinas pertanian, dan mitra fintech dalam ekosistem pertanian digital yang transparan dan efisien. Kurangi food waste, tingkatkan pendapatan petani." />
+  <meta name="keywords" content="agrichain, pertanian, supply chain, pangan, petani, koperasi, food loss, Indonesia" />
+  <meta name="author" content="AgriChain" />
+  <meta property="og:title" content="AgriChain — Platform Rantai Pasok Pertanian" />
+  <meta property="og:description" content="Solusi digital terintegrasi untuk rantai pasok pangan Indonesia" />
+  <meta name="theme-color" content="#00C896" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+  <!-- App Shell -->
+  <div id="app">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-logo">
+        <div class="loading-icon">🌾</div>
+        <h1 class="loading-title">AgriChain</h1>
+        <p class="loading-sub">Platform Rantai Pasok Pertanian Cerdas</p>
+        <div class="loading-bar">
+          <div class="loading-bar-fill" id="loading-bar-fill"></div>
+        </div>
+        <p class="loading-status" id="loading-status">Memuat sistem...</p>
+      </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar hidden">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="logo-icon">🌾</span>
+          <span class="logo-text">AgriChain</span>
+        </div>
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-user" id="sidebar-user">
+        <div class="user-avatar" id="user-avatar-sidebar">B</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name-sidebar">Loading...</div>
+          <div class="user-role-badge" id="user-role-badge">--</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Dynamically filled by JS based on role -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-logout-btn" id="logout-btn">
+          <i data-lucide="log-out"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div id="main-wrapper" class="main-wrapper">
+      <!-- Top Bar -->
+      <header id="topbar" class="topbar hidden">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="weather-widget-mini" id="weather-widget-mini">
+            <i data-lucide="cloud-sun"></i>
+            <span id="weather-mini-text">--°C</span>
+          </div>
+          <button class="notif-btn" id="notif-btn" aria-label="Notifikasi">
+            <i data-lucide="bell"></i>
+            <span class="notif-badge hidden" id="notif-badge">0</span>
+          </button>
+          <div class="topbar-avatar" id="topbar-avatar">B</div>
+        </div>
+      </header>
+
+      <!-- Notification Panel -->
+      <div class="notif-panel hidden" id="notif-panel">
+        <div class="notif-panel-header">
+          <h3>Notifikasi</h3>
+          <button id="mark-read-btn" class="btn-text-sm">Tandai semua dibaca</button>
+        </div>
+        <div class="notif-list" id="notif-list">
+          <div class="notif-empty">Tidak ada notifikasi</div>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      <main id="page-content" class="page-content">
+        <!-- Rendered by router -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-box" class="modal-box">
+      <button class="modal-close" id="modal-close"><i data-lucide="x"></i></button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+  <!-- App Scripts (order matters) -->
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/router.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+
+  <!-- Modules -->
+  <script src="assets/js/modules/forecast.js"></script>
+  <script src="assets/js/modules/matching.js"></script>
+  <script src="assets/js/modules/routing.js"></script>
+  <script src="assets/js/modules/grading.js"></script>
+  <script src="assets/js/modules/disease.js"></script>
+  <script src="assets/js/modules/traceability.js"></script>
+  <script src="assets/js/modules/weather.js"></script>
+
+  <!-- Views -->
+  <script src="assets/js/views/login.js"></script>
+  <script src="assets/js/views/dashboard-farmer.js"></script>
+  <script src="assets/js/views/dashboard-buyer.js"></script>
+  <script src="assets/js/views/dashboard-dinas.js"></script>
+  <script src="assets/js/views/dashboard-fintech.js"></script>
+  <script src="assets/js/views/dashboard-admin.js"></script>
+  <script src="assets/js/views/forecast-view.js"></script>
+  <script src="assets/js/views/matching-view.js"></script>
+  <script src="assets/js/views/routing-view.js"></script>
+  <script src="assets/js/views/grading-view.js"></script>
+  <script src="assets/js/views/disease-view.js"></script>
+  <script src="assets/js/views/traceability-view.js"></script>
+  <script src="assets/js/views/lahan-view.js"></script>
+  <script src="assets/js/views/cuaca-view.js"></script>
+
+  <!-- Main App -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
